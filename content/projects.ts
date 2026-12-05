@@ -2,7 +2,7 @@ import type { Project } from "./types";
 
 export const projects: Project[] = [
   {
-    slug: "large-scale-sequence-analysis", title: "대규모 염기서열 데이터 처리 최적화",
+    slug: "large-scale-sequence-analysis", title: "대규모 염기서열 데이터 처리 최적화", year: "2025",
     summary: "고메모리 컴퓨팅 환경에서도 발생하던 대규모 분석의 메모리 부족 문제를 해결했습니다. 데이터 표현 방식과 실행 환경을 분석하고, 4bit encoding과 mmap 기반 접근 방식을 비교 검증하여 적용했습니다.",
     technologies: ["Go", "4bit Encoding", "mmap", "Memory Profiling", "Linux", "Kubernetes"], role: "데이터 처리 및 메모리 최적화 방안 분석, 구현, 검증", scope: "데이터 표현, 메모리 접근, 실행 환경", featured: true, featuredOrder: 1,
     sections: [
