@@ -11,6 +11,7 @@ export function Header() {
       </Link>
       <nav className="site-nav" aria-label="주요 탐색">
         <Link href="/#work">프로젝트</Link>
+        <Link href="/writing">글</Link>
         {siteProfile.resumeUrl && <ExternalLink href={siteProfile.resumeUrl}>이력서</ExternalLink>}
         {siteProfile.githubUrl && <ExternalLink href={siteProfile.githubUrl}>GitHub</ExternalLink>}
         <ThemeToggle />
