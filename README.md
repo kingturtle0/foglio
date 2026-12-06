@@ -67,4 +67,4 @@ draft: true
 
 ## 기록
 
-설계 결정은 `docs/adr/`에 남깁니다. 작업 방식은 `CLAUDE.md`를 따릅니다.
+설계 결정은 `docs/adr/`에 남깁니다. AI와 작업하는 방식은 `AGENTS.md`를 따릅니다 (`CLAUDE.md`는 이 파일을 불러옵니다).
