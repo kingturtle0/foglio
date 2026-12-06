@@ -2,7 +2,7 @@ import type { Project } from "./types";
 
 export const projects: Project[] = [
   {
-    slug: "large-scale-sequence-analysis", title: "대규모 염기서열 데이터 처리 최적화",
+    slug: "large-scale-sequence-analysis", title: "대규모 염기서열 데이터 처리 최적화", year: "2025",
     summary: "고메모리 컴퓨팅 환경에서도 발생하던 대규모 분석의 메모리 부족 문제를 해결했습니다. 데이터 표현 방식과 실행 환경을 분석하고, 4bit encoding과 mmap 기반 접근 방식을 비교 검증하여 적용했습니다.",
     technologies: ["Go", "4bit Encoding", "mmap", "Memory Profiling", "Linux", "Kubernetes"], role: "데이터 처리 및 메모리 최적화 방안 분석, 구현, 검증", scope: "데이터 표현, 메모리 접근, 실행 환경", featured: true, featuredOrder: 1,
     sections: [
@@ -25,13 +25,13 @@ export const projects: Project[] = [
   },
   {
     slug: "document-retrieval-system", title: "사내 문서 검색 시스템 개발", year: "2026",
-    summary: "다양한 형식의 사내 문서를 검색하고 AI 질의에 활용할 수 있는 검색 기반을 개발했습니다. 벡터 검색과 키워드 검색을 활용하고, 문서 변경에 대응하는 인덱싱 구조를 개선하는 작업을 진행했습니다.",
+    summary: "다양한 형식의 사내 문서를 검색하고 AI 질의에 활용할 수 있는 검색 기반을 개발했습니다. 벡터 검색과 키워드 검색을 활용하고, 문서 업로드에 맞춰 변경된 문서만 다시 인덱싱하는 구조를 일부 게시판에 연동했습니다.",
     technologies: ["OpenAI API", "Qdrant", "BM25", "Document Parsing", "Embedding", "Docker"], role: "문서 검색 시스템 개발 및 인덱싱 구조 개선 참여", scope: "문서 파싱, 인덱싱, 검색", featured: true, featuredOrder: 3,
     sections: [
       { id: "context", title: "배경 — 다양한 문서를 검색 가능한 데이터로", paragraphs: ["사내에서 사용하는 여러 형식의 문서를 검색하고, 문서 내용을 AI 질의에 활용할 수 있는 시스템을 개발했습니다.", "검색 대상에는 PDF뿐 아니라 Excel, PowerPoint, Word 계열 문서가 포함됐습니다.", "서로 다른 문서 형식을 검색에 활용하기 위해 문서 내용을 처리하고, 검색 인덱스를 구성하는 작업이 필요했습니다."] },
-      { id: "implementation", title: "구현 — 문서 처리와 검색", paragraphs: ["문서 처리 과정에서는 PDF, XLSX, XLSM, PPTX, DOCX, DOCM 형식을 대상으로 파싱과 청크 단위 인덱싱을 다뤘습니다.", "검색에는 임베딩과 Qdrant를 활용한 벡터 검색, BM25 기반 키워드 검색을 사용했습니다.", "벡터 검색과 키워드 검색 구성 요소를 함께 활용하는 문서 검색 구조를 개발했으며, OpenAI API를 활용하는 AI 질의 시스템 개발에도 참여했습니다."], diagram: { id: "document-retrieval-concept", caption: "문서 검색 구성 개념", nodes: [{ label: "PDF / Office Documents" }, { label: "Parsing / Chunking / Indexing" }, { label: "Qdrant Vector Search + BM25 Lexical Search", key: true }] } },
-      { id: "reindexing", title: "개선 — 선택적 재인덱싱", paragraphs: ["기존 문서 인덱싱에는 주기적으로 변경 여부를 확인하는 polling 방식이 사용되고 있었습니다.", "이를 파일 업로드 이벤트를 기준으로 변경된 문서만 다시 인덱싱하는 구조로 개선하는 작업을 진행했습니다.", "2026년 8월 기준으로 선택적 재인덱싱 구조의 개선이 진행 중이었으며, 기존 사내 콘텐츠 관리 시스템의 업로드 이벤트와 인덱싱 API를 최종 연결하는 작업은 남아 있었습니다."] },
-      { id: "outcome", title: "결과 — 검색 기반 구성과 시스템 연동", paragraphs: ["다양한 문서 형식을 대상으로 문서 파싱과 인덱싱을 다루고, Qdrant 벡터 검색과 BM25 키워드 검색을 활용하는 검색 구조를 개발했습니다.", "이와 함께 polling 기반 문서 변경 확인을 이벤트 기반 선택적 재인덱싱 구조로 전환하는 개선 작업을 진행했습니다.", "이 프로젝트에서는 문서를 검색 가능한 데이터로 처리하는 과정뿐 아니라 문서 변경과 검색 인덱스 갱신을 연결하는 문제도 다뤘습니다."] },
+      { id: "implementation", title: "구현 — 문서 처리와 검색", paragraphs: ["문서 처리 과정에서는 PDF, XLSX, XLSM, PPTX, DOCX, DOCM 형식을 대상으로 파싱과 청크 단위 인덱싱을 다뤘습니다.", "검색에는 임베딩과 Qdrant를 활용한 벡터 검색, BM25 기반 키워드 검색을 사용했습니다.", "벡터 검색과 키워드 검색을 함께 활용하는 검색 경로와, OpenAI API로 질의에 답하는 경로를 나누어 구성하는 작업에 참여했습니다."], diagram: { id: "document-retrieval-concept", caption: "문서 검색 구성 개념", nodes: [{ label: "PDF / Office Documents" }, { label: "Parsing / Chunking / Indexing" }, { label: "Qdrant Vector Search + BM25 Lexical Search", key: true }] } },
+      { id: "reindexing", title: "개선 — 선택적 재인덱싱", paragraphs: ["기존 문서 인덱싱에는 주기적으로 변경 여부를 확인하는 polling 방식이 사용되고 있었습니다.", "이를 파일 업로드 이벤트를 기준으로 변경된 문서만 다시 인덱싱하는 구조로 개선했습니다. 사내 게시판 한 곳의 파일 업로드에 인덱싱 요청을 연결하고, 제한된 테스트 사용자에게 검색과 질의 기능을 제공했습니다.", "게시글이 삭제되면 해당 문서의 인덱스를 정리하고, 내용이 같은 파일은 해시로 판별해 다시 인덱싱하지 않도록 하는 동작도 테스트했습니다."] },
+      { id: "outcome", title: "결과 — 검색 기반 구성과 시스템 연동", paragraphs: ["다양한 문서 형식을 대상으로 문서 파싱과 인덱싱을 다루고, Qdrant 벡터 검색과 BM25 키워드 검색을 활용하는 검색 구조를 개발했습니다.", "이와 함께 polling 기반 문서 변경 확인을 이벤트 기반 선택적 재인덱싱 구조로 전환해, 일부 게시판과 테스트 사용자 범위에서 연동했습니다.", "이 프로젝트에서는 문서를 검색 가능한 데이터로 처리하는 과정뿐 아니라 문서 변경과 검색 인덱스 갱신을 연결하는 문제도 다뤘습니다."] },
     ],
   },
 ];
