@@ -71,7 +71,8 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--focus); outline-
 .article-body { max-width:720px; margin:32px 0 0 80px; color:var(--text-secondary); font-size:17px; line-height:1.75; }
 .article-body p { margin:0; }
 .article-body p + p { margin-top:22px; }
-.article-body ul { margin:24px 0 0; padding-left:22px; }
+.article-body ul { margin:24px 0 0; padding-left:22px; list-style:disc; }
+.article-body li::marker { color:var(--accent); }
 .article-body li + li { margin-top:10px; }
 .diagram,.code-block { margin:40px 0 0; }
 .diagram figcaption,.code-block figcaption { margin-bottom:12px; color:var(--text-secondary); font-size:13px; }
